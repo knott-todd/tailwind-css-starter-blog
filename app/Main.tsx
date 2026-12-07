@@ -59,6 +59,10 @@ const contents = [
         href: '/projects/2026-04-25-voice-controlled-robot-arm',
       },
       {
+        title: 'RC Car: Leading a Six-Person Design Team',
+        href: '/projects/2026-04-20-rc-car-team-lead',
+      },
+      {
         title: 'ENG 2003: Communication Project Reflections',
         href: '/projects/2026-04-22-eng2003-communication-project-reflections',
       },
