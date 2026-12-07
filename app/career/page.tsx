@@ -12,6 +12,8 @@ type Entry = {
   dates?: string
   points: string[]
   skills?: string
+  reflection?: string[]
+  competencies?: string
 }
 
 const education: Entry[] = [
@@ -49,6 +51,12 @@ const work: Entry[] = [
       'Deployed dedicated Celery workers to Kubernetes with Helm at 3 factories so out-of-memory crashes no longer drop quality data, and migrated service auth to OAuth 2.0 with token caching',
     ],
     skills: 'Python, Celery, gRPC, Kubernetes, Helm, pytest, OAuth 2.0, time-series data analysis',
+    reflection: [
+      'What I learned: I’m still learning what ownership means, especially now that AI writes so much code. I knew from mechanical engineering that engineers are the ones answerable when a building, a bridge, or a rocket fails. This term showed me it’s the same in software. What separates a software engineer from a programmer is making the design and architecture decisions and staying in control of them, and agentic coding tools make that line sharper, not blurrier.',
+      'How this connects to my goals: battery software isn’t the field I’m aiming for, since I want to work on climate. But wherever I end up building, I’ll be the one answerable when it fails, and this term set that standard for me.',
+    ],
+    competencies:
+      'Professionalism (owning design decisions and their failures, not just writing code); Use of Engineering Tools (Celery, gRPC, Kubernetes, and test suites on a production system)',
   },
   {
     title: 'Product and Operations Intern',
@@ -237,6 +245,17 @@ function EntryList({ entries }: { entries: Entry[] }) {
               <li key={p}>{p}</li>
             ))}
           </ul>
+          {e.reflection &&
+            e.reflection.map((r) => (
+              <p key={r} className="mt-2 text-gray-700 dark:text-gray-300">
+                {r}
+              </p>
+            ))}
+          {e.competencies && (
+            <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
+              <span className="font-semibold">Lassonde competencies:</span> {e.competencies}
+            </p>
+          )}
           {e.skills && (
             <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
               <span className="font-semibold">Skills used:</span> {e.skills}
