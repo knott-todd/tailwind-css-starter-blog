@@ -55,6 +55,10 @@ const contents = [
     description: 'Course and personal projects, each with a reflection.',
     children: [
       {
+        title: 'Voice-Controlled Robot Arm',
+        href: '/projects/2026-04-25-voice-controlled-robot-arm',
+      },
+      {
         title: 'ENG 2003: Communication Project Reflections',
         href: '/projects/2026-04-22-eng2003-communication-project-reflections',
       },
