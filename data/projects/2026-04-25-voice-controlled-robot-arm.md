@@ -38,6 +38,6 @@ The kinematics I taught myself here is the foundation of the robotics manipulati
 
 **What worked:** the perception pipeline ran end to end, and the demo was clear enough to draw a crowd and place second.
 
-**What I'd change:** I'd start from the requirement, not the hardware I already owned. The smallest object I want to grab sets the sensor resolution I need, and I should have checked the Kinect against that number before building around it. My next step is a more detailed sensor.
+**What I'd change:** for the next version, I'd use an eye-in-hand camera (mounted on the gripper) or a more detailed depth camera. More generally, before choosing a sensor I'd work out how detailed or sensitive it needs to be for the tasks I want the robot to do. That means specifying the task first. You have to engineer the task almost as much as the robot, because its requirements are what you're building toward. I started from the hardware I already owned and found the gap afterward.
 
 **What it taught me about myself as an engineer:** I enjoyed this project, but it doesn't help anyone yet, and I found I care less about it than about work with real impact. That's part of why I've put it on pause and put my time into climate work instead.
