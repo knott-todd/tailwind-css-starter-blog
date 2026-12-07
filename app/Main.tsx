@@ -137,6 +137,15 @@ export default function Home({ posts, projects }) {
             employers and co-op coordinators who want to see how I think, not only what I&apos;ve
             done. You&apos;ll find my goals, my work and projects, and what each one taught me.
           </p>
+          <video
+            controls
+            preload="metadata"
+            poster="/static/videos/why-me-poster.jpg"
+            className="mt-8 w-full max-w-3xl rounded-xl shadow-lg"
+          >
+            <source src="/static/videos/why-me.mp4" type="video/mp4" />
+            <track kind="captions" />
+          </video>
           <ol className="mt-8 space-y-6">
             {contents.map((section) => (
               <li key={section.href}>
