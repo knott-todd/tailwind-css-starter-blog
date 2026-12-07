@@ -14,14 +14,19 @@ const contents = [
   {
     title: 'About Me',
     href: '/about',
-    description: 'Who I am, what I study, and the engineer I want to become.',
+    description: 'Who I am, what I study, and how I learn.',
+  },
+  {
+    title: 'Goals',
+    href: '/goals',
+    description: 'My vision as an engineer, my co-op SMART goals, and my progress on each.',
     children: [
-      { title: 'Career goals', href: '/about#career-goals' },
+      { title: 'My vision as an engineer', href: '/goals#my-vision-as-an-engineer' },
+      { title: 'SMART goals for my co-op term', href: '/goals#smart-goals-for-my-co-op-term' },
       {
-        title: 'Emotional intelligence self-assessment',
-        href: '/about#emotional-intelligence-self-assessment',
+        title: 'Emotional intelligence: the competency I am developing',
+        href: '/goals#emotional-intelligence-the-competency-im-developing',
       },
-      { title: 'SMART goals for my co-op term', href: '/about#goals-for-my-co-op-term' },
     ],
   },
   {
@@ -58,6 +63,11 @@ const contents = [
         href: '/projects/2026-11-22-smart-for-what-my-vision-as-an-engineer',
       },
     ],
+  },
+  {
+    title: 'Contact',
+    href: '/contact',
+    description: 'Email, LinkedIn, GitHub, and my resume.',
   },
   {
     title: 'Updates',
@@ -122,7 +132,10 @@ export default function Home({ posts, projects }) {
             Contents
           </h2>
           <p className="text-lg text-gray-600 dark:text-gray-400">
-            My ePortfolio: who I am, where I&apos;ve worked, and what I&apos;ve built.
+            I&apos;m Olusanya Todd, a Mechanical Engineering student at York University&apos;s
+            Lassonde School of Engineering, finishing a software co-op at Tesla. This site is for
+            employers and co-op coordinators who want to see how I think, not only what I&apos;ve
+            done. You&apos;ll find my goals, my work and projects, and what each one taught me.
           </p>
           <ol className="mt-8 space-y-6">
             {contents.map((section) => (
