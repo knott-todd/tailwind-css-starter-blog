@@ -14,6 +14,7 @@ type Entry = {
   skills?: string
   reflection?: string[]
   competencies?: string
+  link?: { label: string; href: string }
 }
 
 const education: Entry[] = [
@@ -51,12 +52,10 @@ const work: Entry[] = [
       'Deployed dedicated Celery workers to Kubernetes with Helm at 3 factories so out-of-memory crashes no longer drop quality data, and migrated service auth to OAuth 2.0 with token caching',
     ],
     skills: 'Python, Celery, gRPC, Kubernetes, Helm, pytest, OAuth 2.0, time-series data analysis',
-    reflection: [
-      'What I learned: I’m still learning what ownership means, especially now that AI writes so much code. I knew from mechanical engineering that engineers are the ones answerable when a building, a bridge, or a rocket fails. This term showed me it’s the same in software. What separates a software engineer from a programmer is making the design and architecture decisions and staying in control of them, and agentic coding tools make that line sharper, not blurrier.',
-      'How this connects to my goals: I’m also learning to manage projects: breaking work into components, working out what has to be done at each stage, then tackling it and delegating. My goal is to figure out the hard problems, then bring people along to solve them, starting with the climate group I started this fall. That takes exactly this skill, so the work has a shape other people can pick up.',
-    ],
-    competencies:
-      'Professionalism (owning design decisions and their failures, not just writing code); Economics and Project Management (breaking work into stages and delegating it); Use of Engineering Tools (Celery, gRPC, Kubernetes, and test suites on a production system)',
+    link: {
+      label: 'Tasks, results, and reflection on my Work Portfolio page',
+      href: '/work-portfolio',
+    },
   },
   {
     title: 'Product and Operations Intern',
@@ -180,19 +179,6 @@ const courses = {
   ],
 }
 
-const courseProjects: Entry[] = [
-  {
-    title: 'Team Lead, RC Car',
-    org: 'MECH 2412: Mini Design Project 1, York University',
-    location: 'Toronto, ON',
-    dates: 'Jan 2026 – Apr 2026',
-    points: [
-      'Led a 6-person RC car team; designed the first drivetrain, steering, and wheel knuckle in CAD and debugged electronics',
-    ],
-    skills: 'Leadership, mechanical and electrical design, CAD',
-  },
-]
-
 const awards = [
   '$1,500 BEST Award: 1st place in the BEST StartUp pitch competition (Bergeron Entrepreneurs in Science and Technology)',
   'Dean’s Honour Roll, York University',
@@ -251,6 +237,16 @@ function EntryList({ entries }: { entries: Entry[] }) {
                 {r}
               </p>
             ))}
+          {e.link && (
+            <p className="mt-2">
+              <Link
+                href={e.link.href}
+                className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400 font-medium"
+              >
+                {e.link.label} →
+              </Link>
+            </p>
+          )}
           {e.competencies && (
             <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
               <span className="font-semibold">Lassonde competencies:</span> {e.competencies}
@@ -280,10 +276,9 @@ export default function Career() {
         <nav aria-label="On this page" className="flex flex-wrap gap-4 pt-2">
           {[
             ['Education', '#education'],
-            ['Courses', '#courses'],
             ['Work and co-op experience', '#experience'],
+            ['Courses', '#courses'],
             ['Community, volunteer, and extracurriculars', '#community'],
-            ['Course design projects', '#course-projects'],
             ['Awards', '#awards'],
             ['Technical skills', '#skills'],
             ['Resume', '#resume'],
@@ -303,12 +298,10 @@ export default function Career() {
         <SectionHeading id="education">Education</SectionHeading>
         <EntryList entries={education} />
 
-        <h3
-          id="courses"
-          className="scroll-mt-24 pt-8 pb-2 text-lg font-bold text-gray-900 dark:text-gray-100"
-        >
-          Courses completed at York University
-        </h3>
+        <SectionHeading id="experience">Work and co-op experience</SectionHeading>
+        <EntryList entries={work} />
+
+        <SectionHeading id="courses">Courses completed at York University</SectionHeading>
         <ul className="columns-1 gap-8 text-gray-700 md:columns-2 dark:text-gray-300">
           {courses.completed.map((c) => (
             <li key={c} className="mb-1 break-inside-avoid">
@@ -324,14 +317,8 @@ export default function Career() {
           {courses.inProgress.join('; ')}
         </p>
 
-        <SectionHeading id="experience">Work and co-op experience</SectionHeading>
-        <EntryList entries={work} />
-
         <SectionHeading id="community">Community, volunteer, and extracurriculars</SectionHeading>
         <EntryList entries={community} />
-
-        <SectionHeading id="course-projects">Course design projects</SectionHeading>
-        <EntryList entries={courseProjects} />
 
         <SectionHeading id="awards">Awards</SectionHeading>
         <ul className="ml-5 list-disc space-y-1 text-gray-700 dark:text-gray-300">

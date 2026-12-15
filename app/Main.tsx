@@ -17,6 +17,25 @@ const contents = [
     description: 'Who I am, what I study, and how I learn.',
   },
   {
+    title: 'Career',
+    href: '/career',
+    description: 'My education, work and co-op experience, and resume.',
+    children: [
+      { title: 'Education: York University, Mechanical Engineering', href: '/career#education' },
+      {
+        title: 'Work and co-op experience: Tesla, HeftIQ, and more',
+        href: '/career#experience',
+      },
+      { title: 'Courses completed', href: '/career#courses' },
+      {
+        title: 'Community, volunteer, and extracurriculars',
+        href: '/career#community',
+      },
+      { title: 'Awards and technical skills', href: '/career#awards' },
+      { title: 'Resume (PDF)', href: '/static/Olusanya_Todd_Resume.pdf' },
+    ],
+  },
+  {
     title: 'Goals',
     href: '/goals',
     description: 'My vision as an engineer, my co-op SMART goals, and my progress on each.',
@@ -30,24 +49,9 @@ const contents = [
     ],
   },
   {
-    title: 'Career',
-    href: '/career',
-    description: 'My education, work and co-op experience, and resume.',
-    children: [
-      { title: 'Education: York University, Mechanical Engineering', href: '/career#education' },
-      { title: 'Courses completed', href: '/career#courses' },
-      {
-        title: 'Work and co-op experience: Tesla, HeftIQ, and more',
-        href: '/career#experience',
-      },
-      {
-        title: 'Community, volunteer, and extracurriculars',
-        href: '/career#community',
-      },
-      { title: 'Course design projects', href: '/career#course-projects' },
-      { title: 'Awards and technical skills', href: '/career#awards' },
-      { title: 'Resume (PDF)', href: '/static/Olusanya_Todd_Resume.pdf' },
-    ],
+    title: 'Work Portfolio',
+    href: '/work-portfolio',
+    description: 'My Tesla co-op: three tasks, their results, and what I learned.',
   },
   {
     title: 'Projects',
